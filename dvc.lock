@@ -1,0 +1,52 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py data/sales.csv data/processed/sales_clean.csv
+    deps:
+    - path: data/sales.csv
+      hash: md5
+      md5: cad5c379c5c9ecde8978fb0c1daa07e6
+      size: 1146
+    - path: src/prepare.py
+      hash: md5
+      md5: 711bcfabd53129dd2fb97c561f2784e7
+      size: 1057
+    outs:
+    - path: data/processed/sales_clean.csv
+      hash: md5
+      md5: b70a03edb21d74e1db0db86ebc13d6d9
+      size: 1112
+  transform:
+    cmd: python src/transform.py data/processed/sales_clean.csv
+      data/processed/sales_features.csv
+    deps:
+    - path: data/processed/sales_clean.csv
+      hash: md5
+      md5: b70a03edb21d74e1db0db86ebc13d6d9
+      size: 1112
+    - path: src/transform.py
+      hash: md5
+      md5: ac7148230264d54c88a7fec31081bc92
+      size: 910
+    outs:
+    - path: data/processed/sales_features.csv
+      hash: md5
+      md5: 4e684b84e5c2f9ff20d4849d843b57ee
+      size: 1308
+  stats:
+    cmd: python src/stats.py data/processed/sales_features.csv
+      metrics/stats.json
+    deps:
+    - path: data/processed/sales_features.csv
+      hash: md5
+      md5: 4e684b84e5c2f9ff20d4849d843b57ee
+      size: 1308
+    - path: src/stats.py
+      hash: md5
+      md5: ccca30760b84193253c383747aa2a794
+      size: 963
+    outs:
+    - path: metrics/stats.json
+      hash: md5
+      md5: 4403d2902c5b08f65f344f98f3f173e2
+      size: 143

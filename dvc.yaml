@@ -1,0 +1,25 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py data/sales.csv data/processed/sales_clean.csv
+    deps:
+    - data/sales.csv
+    - src/prepare.py
+    outs:
+    - data/processed/sales_clean.csv
+  transform:
+    cmd: python src/transform.py data/processed/sales_clean.csv
+      data/processed/sales_features.csv
+    deps:
+    - data/processed/sales_clean.csv
+    - src/transform.py
+    outs:
+    - data/processed/sales_features.csv
+  stats:
+    cmd: python src/stats.py data/processed/sales_features.csv
+      metrics/stats.json
+    deps:
+    - data/processed/sales_features.csv
+    - src/stats.py
+    metrics:
+    - metrics/stats.json:
+        cache: false

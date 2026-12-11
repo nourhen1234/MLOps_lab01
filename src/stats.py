@@ -18,6 +18,7 @@ def main(src, dst):
         "total_revenue": round(float(df["total_amount"].sum()), 2),
         "avg_order_value": round(float(df["total_amount"].mean()), 2),
         "high_value_orders": int(df["is_high_value"].sum()),
+        "median_order_value": round(float(df["total_amount"].median()), 2),
     }
     Path(dst).parent.mkdir(parents=True, exist_ok=True)
     with open(dst, "w", encoding="utf-8", newline="\n") as f:

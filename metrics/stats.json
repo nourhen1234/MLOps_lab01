@@ -4,5 +4,6 @@
   "missing_values": 0,
   "total_revenue": 8372.1,
   "avg_order_value": 440.64,
-  "high_value_orders": 6
+  "high_value_orders": 6,
+  "median_order_value": 205.0
 }

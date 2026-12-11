@@ -5,48 +5,48 @@ stages:
     deps:
     - path: data/sales.csv
       hash: md5
-      md5: cad5c379c5c9ecde8978fb0c1daa07e6
-      size: 1146
+      md5: 6224a0dfc76411fd1bb803fc2ee3cd23
+      size: 1268
     - path: src/prepare.py
       hash: md5
-      md5: 711bcfabd53129dd2fb97c561f2784e7
-      size: 1057
+      md5: ffc0f844e5eb489b74b253d3c7a0b996
+      size: 1058
     outs:
     - path: data/processed/sales_clean.csv
       hash: md5
-      md5: b70a03edb21d74e1db0db86ebc13d6d9
-      size: 1112
+      md5: 23f5796d017b3200ed1187ae3e9f3623
+      size: 1230
   transform:
     cmd: python src/transform.py data/processed/sales_clean.csv
       data/processed/sales_features.csv
     deps:
     - path: data/processed/sales_clean.csv
       hash: md5
-      md5: b70a03edb21d74e1db0db86ebc13d6d9
-      size: 1112
+      md5: 23f5796d017b3200ed1187ae3e9f3623
+      size: 1230
     - path: src/transform.py
       hash: md5
-      md5: ac7148230264d54c88a7fec31081bc92
-      size: 910
+      md5: 7da20ff79454bd367ea08e93353d661a
+      size: 911
     outs:
     - path: data/processed/sales_features.csv
       hash: md5
-      md5: 4e684b84e5c2f9ff20d4849d843b57ee
-      size: 1308
+      md5: 5b872c973a4ae468b58bdd5dea37f062
+      size: 1446
   stats:
     cmd: python src/stats.py data/processed/sales_features.csv
       metrics/stats.json
     deps:
     - path: data/processed/sales_features.csv
       hash: md5
-      md5: 4e684b84e5c2f9ff20d4849d843b57ee
-      size: 1308
+      md5: 5b872c973a4ae468b58bdd5dea37f062
+      size: 1446
     - path: src/stats.py
       hash: md5
-      md5: ccca30760b84193253c383747aa2a794
-      size: 963
+      md5: 9b24fae22400708a9060fa4598a9b535
+      size: 964
     outs:
     - path: metrics/stats.json
       hash: md5
-      md5: 4403d2902c5b08f65f344f98f3f173e2
+      md5: a92583cc58c45417c1e2090979c7c52d
       size: 143

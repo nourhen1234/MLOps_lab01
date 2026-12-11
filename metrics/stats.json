@@ -1,8 +1,8 @@
 {
-  "n_rows": 17,
+  "n_rows": 19,
   "n_columns": 11,
   "missing_values": 0,
-  "total_revenue": 6592.5,
-  "avg_order_value": 387.79,
-  "high_value_orders": 5
+  "total_revenue": 8372.1,
+  "avg_order_value": 440.64,
+  "high_value_orders": 6
 }
